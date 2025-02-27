@@ -8,6 +8,9 @@ import { basename, join } from "node:path";
 import fs from "node:fs";
 import { DeepgramApiError, DeepgramUnknownError } from "@deepgram/sdk";
 import { GoogleGenerativeAIFetchError } from "@google/generative-ai";
+import { Value } from "@sinclair/typebox/value";
+import { Type } from "@sinclair/typebox";
+import { croak } from "./util";
 
 const MAX = Infinity;
 const LANGUAGE = "de";
@@ -20,7 +23,24 @@ async function batch(jobs: (() => Promise<void>)[], concurrency: number) {
   }
 }
 
+const StrategySchema = Type.Union(
+  [Type.Literal("deepgram"), Type.Literal("gemini")],
+  { description: "Should be a valid strategy" },
+);
+
 test("voicemail check", async function () {
+  const strategy = Value.Parse(StrategySchema, process.env["STRATEGY"]);
+
+  let determine: typeof determineIfVoicemailGemini;
+
+  if (strategy === "gemini") {
+    determine = determineIfVoicemailGemini;
+  } else if (strategy === "deepgram") {
+    determine = determineIfVoicemailDeepgram;
+  } else {
+    throw new Error("shouldn't get here");
+  }
+
   let transcription_ms: number[] = [];
   let inference_ms: number[] = [];
   let total_ms: number[] = [];
@@ -36,7 +56,7 @@ test("voicemail check", async function () {
 
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       try {
-        const result = await determineIfVoicemailGemini({
+        const result = await determine({
           buffer,
           language: LANGUAGE,
         });

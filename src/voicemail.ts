@@ -23,7 +23,7 @@ export async function determineIfVoicemailGemini({
   language,
 }: {
   buffer: Buffer;
-  language: string;
+  language: "de" | "en";
 }): Promise<{
   isVoicemail: boolean;
   timings: { transcription: number; inference: number };
