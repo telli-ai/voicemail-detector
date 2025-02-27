@@ -1,6 +1,9 @@
 import assert from "node:assert";
 import test from "node:test";
-import { determineIfVoicemailDeepgram } from "./voicemail";
+import {
+  determineIfVoicemailDeepgram,
+  determineIfVoicemailGemini,
+} from "./voicemail";
 import { basename, join } from "node:path";
 import fs from "node:fs";
 import { DeepgramApiError, DeepgramUnknownError } from "@deepgram/sdk";
@@ -32,7 +35,7 @@ test("voicemail check", async function () {
 
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       try {
-        const result = await determineIfVoicemailDeepgram({
+        const result = await determineIfVoicemailGemini({
           buffer,
           language: LANGUAGE,
         });

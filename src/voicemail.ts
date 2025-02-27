@@ -18,7 +18,13 @@ type VoicemailResult = Static<typeof VoicemailResultSchema>;
 
 const validateVoicemailResult = TypeCompiler.Compile(VoicemailResultSchema);
 
-export async function determineIfVoicemail(buffer: Buffer): Promise<boolean> {
+export async function determineIfVoicemailGemini({
+  buffer,
+  language,
+}: {
+  buffer: Buffer;
+  language: string;
+}): Promise<boolean> {
   const genAI = getGoogleGenerativeAI();
 
   const base64AudioFile = buffer.toString("base64");
