@@ -1,10 +1,23 @@
 # Usage
 
+Create `.env` and add the required api keys:
+
+- `GOOGLE_GENERATIVE_AI_API_KEY`
+- `DEEPGRAM_API_KEY`
+- `OPENAI_API_KEY`
+
+You'll need a bunch of sample mp3 files for "human" and "machine". They should be 6 seconds long, mono and only capture the human/machine speech.
+
 ```
 mkdir -p tmp/samples/human
 cp $HUMAN_SAMPLES/*.mp3 tmp/samples/human
 mkdir -p tmp/samples/machine
 cp $MACHINE_SAMPLES/*.mp3 tmp/samples/machine
+```
+
+Then run the test:
+
+```
 npm ci
 npm test
 ```
