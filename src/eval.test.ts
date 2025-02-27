@@ -35,7 +35,7 @@ test("voicemail check", async function () {
 
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       try {
-        const result = await determineIfVoicemailGemini({
+        const result = await determineIfVoicemailDeepgram({
           buffer,
           language: LANGUAGE,
         });

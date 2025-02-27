@@ -24,7 +24,10 @@ export async function determineIfVoicemailGemini({
 }: {
   buffer: Buffer;
   language: string;
-}): Promise<boolean> {
+}): Promise<{
+  isVoicemail: boolean;
+  timings: { transcription: number; inference: number };
+}> {
   const genAI = getGoogleGenerativeAI();
 
   const base64AudioFile = buffer.toString("base64");
@@ -59,6 +62,7 @@ ${JSON.stringify(VoicemailResultSchema)}
     },
   });
 
+  const inferenceStart = Date.now();
   const response = (
     await model.generateContent([
       {
@@ -72,6 +76,7 @@ ${JSON.stringify(VoicemailResultSchema)}
       },
     ])
   ).response.text();
+  const inferenceTime = Date.now() - inferenceStart;
 
   const result = JSON.parse(response);
 
@@ -79,7 +84,11 @@ ${JSON.stringify(VoicemailResultSchema)}
     throw new Error("Incorrect structured output: " + response);
   }
 
-  return result.type === "voicemail";
+  const isVoicemail = result.type === "voicemail";
+  return {
+    isVoicemail,
+    timings: { inference: inferenceTime, transcription: 0 },
+  };
 }
 
 export async function determineIfVoicemailDeepgram({
