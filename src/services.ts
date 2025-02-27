@@ -12,7 +12,8 @@ class GoogleGenerativeAISingleton {
   static getSingleton(): GoogleGenerativeAI {
     if (this.googleGenerativeAI === undefined) {
       this.googleGenerativeAI = new GoogleGenerativeAI(
-        process.env["GOOGLE_GENERATIVE_AI_API_KEY"] ?? croak(),
+        process.env["GOOGLE_GENERATIVE_AI_API_KEY"] ??
+          croak("Need GOOGLE_GENERATIVE_AI_API_KEY"),
       );
     }
     return this.googleGenerativeAI;
@@ -28,7 +29,7 @@ class DeepgramSingleton {
   static getSingleton(): DeepgramClient {
     if (this.deepgramClient === undefined) {
       this.deepgramClient = createDeepgramClient(
-        process.env["DEEPGRAM_API_KEY"] ?? croak(),
+        process.env["DEEPGRAM_API_KEY"] ?? croak("Need DEEPGRAM_API_KEY"),
       );
     }
     return this.deepgramClient;
@@ -43,7 +44,7 @@ class OpenAISingleton {
   static getSingleton(): OpenAI {
     if (this.openai === undefined) {
       this.openai = new OpenAI({
-        apiKey: process.env["OPENAI_API_KEY"],
+        apiKey: process.env["OPENAI_API_KEY"] ?? croak("Need OPENAI_API_KEY"),
       });
     }
     return this.openai;
