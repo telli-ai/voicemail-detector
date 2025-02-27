@@ -4,6 +4,7 @@ import {
   createClient as createDeepgramClient,
   DeepgramClient,
 } from "@deepgram/sdk";
+import { OpenAI } from "openai";
 
 class GoogleGenerativeAISingleton {
   static googleGenerativeAI: GoogleGenerativeAI;
@@ -35,3 +36,18 @@ class DeepgramSingleton {
 }
 
 export const getDeepgram = () => DeepgramSingleton.getSingleton();
+
+class OpenAISingleton {
+  static openai: OpenAI;
+
+  static getSingleton(): OpenAI {
+    if (this.openai === undefined) {
+      this.openai = new OpenAI({
+        apiKey: process.env["OPENAI_API_KEY"],
+      });
+    }
+    return this.openai;
+  }
+}
+
+export const getOpenAI = () => OpenAISingleton.getSingleton();
