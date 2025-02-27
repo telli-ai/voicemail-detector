@@ -1,3 +1,9 @@
+# Setup
+
+```
+npm ci
+```
+
 # Usage
 
 Create `.env` and add the required api keys:
@@ -15,12 +21,19 @@ mkdir -p tmp/samples/machine
 cp $MACHINE_SAMPLES/*.mp3 tmp/samples/machine
 ```
 
+
 Then run the test:
 
 ```
-npm ci
-npm test
+STRATEGY=gemini npm test
 ```
+
+or
+
+```
+STRATEGY=deepgram npm test
+```
+
 
 Sample output:
 
