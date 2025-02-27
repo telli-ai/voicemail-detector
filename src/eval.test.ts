@@ -4,7 +4,6 @@ import { determineIfVoicemailDeepgram } from "./voicemail";
 import { basename, join } from "node:path";
 import fs from "node:fs";
 import { DeepgramApiError, DeepgramUnknownError } from "@deepgram/sdk";
-import { shout } from "./utils";
 
 const MAX = Infinity;
 const LANGUAGE = "de";

@@ -1,0 +1,16 @@
+{
+  "name": "voicemail-detector",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "tsc --noEmit && tsx --env-file .env --env-file .env.private --test-force-exit --experimental-test-isolation=none --test src/eval.test.ts"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@deepgram/sdk": "^3.11.1",
+    "@google/generative-ai": "^0.22.0",
+    "@sinclair/typebox": "^0.34.28"
+  }
+}

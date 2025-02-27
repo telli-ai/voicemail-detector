@@ -1,20 +1,7 @@
-import { SchemaType } from "@google/generative-ai";
-import { getDeepgram, getGoogleGenerativeAI } from "./services";
 import { Static, Type } from "@sinclair/typebox";
-import { Value } from "@sinclair/typebox/value";
 import { TypeCompiler } from "@sinclair/typebox/compiler";
-import { say, shout } from "./utils";
-
-import { safeParse } from "./calls";
-import {
-  InferSalutationResult,
-  InferSalutationResultSchema,
-  validateInferSalutationResult,
-} from "./definitions";
 import { askAI } from "./openai";
-import { PromptReader } from "./prompt-reader";
-import { DeepgramApiError, DeepgramUnknownError } from "@deepgram/sdk";
-import { AgentLanguage } from "./agents";
+import { getDeepgram, getGoogleGenerativeAI } from "./services";
 
 const VoicemailResultSchema = Type.Object(
   {
@@ -94,7 +81,7 @@ export async function determineIfVoicemailDeepgram({
   language,
 }: {
   buffer: Buffer;
-  language: AgentLanguage;
+  language: "en" | "de";
 }): Promise<{
   isVoicemail: boolean;
   timings: { transcription: number; inference: number };
