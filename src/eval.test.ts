@@ -7,6 +7,7 @@ import {
 import { basename, join } from "node:path";
 import fs from "node:fs";
 import { DeepgramApiError, DeepgramUnknownError } from "@deepgram/sdk";
+import { GoogleGenerativeAIFetchError } from "@google/generative-ai";
 
 const MAX = Infinity;
 const LANGUAGE = "de";
@@ -35,7 +36,7 @@ test("voicemail check", async function () {
 
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       try {
-        const result = await determineIfVoicemailDeepgram({
+        const result = await determineIfVoicemailGemini({
           buffer,
           language: LANGUAGE,
         });
@@ -47,7 +48,9 @@ test("voicemail check", async function () {
         if (
           !(
             (err instanceof DeepgramApiError && err.status === 429) ||
-            err instanceof DeepgramUnknownError
+            err instanceof DeepgramUnknownError ||
+            err instanceof GoogleGenerativeAIFetchError ||
+            (err instanceof TypeError && err.message.includes("fetch failed"))
           )
         )
           throw err;
