@@ -34,6 +34,13 @@ or
 STRATEGY=deepgram npm test
 ```
 
+The samples are assumed to be German. Set `LANGUAGE` (`de`, `en` or `pl`) to
+evaluate samples in another language:
+
+```
+LANGUAGE=pl STRATEGY=deepgram npm test
+```
+
 
 Sample output:
 

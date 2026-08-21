@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   determineIfVoicemailDeepgram,
   determineIfVoicemailGemini,
+  LanguageSchema,
 } from "./voicemail";
 import { basename, join } from "node:path";
 import fs from "node:fs";
@@ -13,7 +14,7 @@ import { Type } from "@sinclair/typebox";
 import { croak } from "./util";
 
 const MAX = Infinity;
-const LANGUAGE = "de";
+const LANGUAGE = Value.Parse(LanguageSchema, process.env["LANGUAGE"] ?? "de");
 
 async function batch(jobs: (() => Promise<void>)[], concurrency: number) {
   for (let i = 0; i < jobs.length; ) {
